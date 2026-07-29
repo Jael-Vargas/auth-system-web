@@ -1,1 +1,124 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================================
+   Umbral — estilos globales
+   Paleta, tipografía y componentes base compartidos.
+   El diseño específico de cada vista vive en su propio .css.
+   ============================================================ */
+
+:root {
+  /* Paleta (dirección visual aprobada) */
+  --piedra: #eceae6;        /* fondo, piedra cálida neutra */
+  --marfil: #f8f7f4;        /* superficies elevadas: tarjetas y modales */
+  --tinta: #17181c;         /* texto principal, casi negro cálido */
+  --niebla: #5c606b;        /* texto secundario / apoyo */
+  --anochecer: #3b2e6b;     /* acento primario: botones, foco, enlaces */
+  --anochecer-hover: #322659;
+  --umbral-luz: #e9c77e;    /* la luz del umbral: SOLO en el gesto firma */
+
+  /* Tokens de apoyo */
+  --radio: 12px;
+  --radio-sm: 8px;
+  --sombra-suave: 0 12px 40px -12px rgb(23 24 28 / 0.22);
+  --borde-sutil: 1px solid rgb(23 24 28 / 0.12);
+
+  --fuente-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --fuente-texto: 'Inter', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  color: var(--tinta);
+  background-color: var(--piedra);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* Foco visible y consistente para navegación por teclado (accesibilidad). */
+:focus-visible {
+  outline: 3px solid var(--anochecer);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Botones reutilizables ---------- */
+.btn {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radio-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.05s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Primario: relleno anochecer, texto claro. */
+.btn-primario {
+  background-color: var(--anochecer);
+  color: #fff;
+}
+
+.btn-primario:hover:not(:disabled) {
+  background-color: var(--anochecer-hover);
+}
+
+/* Secundario: contorno anochecer sobre fondo claro. */
+.btn-secundario {
+  background-color: transparent;
+  color: var(--anochecer);
+  border-color: var(--anochecer);
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background-color: rgb(59 46 107 / 0.06);
+}
+
+/* Respeta la preferencia del sistema de reducir movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,1 +1,145 @@
-/* El diseño de la landing se agrega en el bloque de dirección visual. */
+/* ---------- Landing de Umbral: hero asimétrico ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  min-height: 100dvh;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.hero__kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--niebla);
+  margin-bottom: 1.25rem;
+}
+
+.hero__titulo {
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+
+.hero__lema {
+  margin-top: 1.25rem;
+  max-width: 42ch;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  color: var(--niebla);
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* ---------- El arco de luz (portal) ---------- */
+.hero__portal {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.portal {
+  position: relative;
+  width: clamp(180px, 24vw, 300px);
+  height: clamp(320px, 56vh, 540px);
+  /* Arco: esquinas superiores completamente redondeadas, base recta. */
+  border-radius: 999px 999px 0 0;
+  /* Profundidad del anochecer con la luz emergiendo por lo alto del umbral. */
+  background:
+    radial-gradient(
+      ellipse 70% 45% at 50% 8%,
+      rgb(233 199 126 / 0.95),
+      rgb(233 199 126 / 0) 60%
+    ),
+    linear-gradient(to top, var(--anochecer) 45%, #4a3c82 100%);
+  box-shadow:
+    0 0 90px -20px rgb(233 199 126 / 0.55),
+    var(--sombra-suave);
+  animation: portal-abrir 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Marco interior del umbral: un arco fino de luz. */
+.portal__marco {
+  position: absolute;
+  inset: 16px 16px 0;
+  border-radius: inherit;
+  border: 1px solid rgb(233 199 126 / 0.45);
+  border-bottom: none;
+  /* El resplandor "respira" suavemente. */
+  animation: portal-respirar 5s ease-in-out infinite;
+}
+
+@keyframes portal-abrir {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scaleY(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes portal-respirar {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Responsive: apilado en móvil, arco arriba ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: clamp(1.5rem, 6vw, 3rem);
+  }
+
+  .hero__contenido {
+    order: 1;
+  }
+
+  .hero__portal {
+    order: 0;
+    align-items: center;
+  }
+
+  .portal {
+    /* Más contenido para no empujar los botones fuera de pantalla. */
+    height: clamp(180px, 32vh, 260px);
+    width: clamp(140px, 44vw, 200px);
+  }
+
+  .hero__lema {
+    margin-inline: auto;
+  }
+
+  .hero__acciones {
+    justify-content: center;
+    margin-top: 1.75rem;
+  }
+}
+
+/* Pantallas muy estrechas (hasta 360px): compactar aún más. */
+@media (max-width: 380px) {
+  .hero__acciones {
+    width: 100%;
+  }
+
+  .hero__acciones .btn {
+    flex: 1 1 auto;
+  }
+}
