@@ -1,5 +1,64 @@
-<!-- Placeholder temporal de la página protegida. -->
-<main>
-  <h1>Mi perfil</h1>
-  <p>Aquí irán tus datos, tu token y el botón para cerrar sesión.</p>
+<main class="perfil">
+  <header class="perfil__barra">
+    <span class="marca">Umbral</span>
+    <button type="button" class="btn btn-secundario" (click)="cerrarSesion()">
+      Cerrar sesión
+    </button>
+  </header>
+
+  @if (cargando()) {
+    <p class="perfil__estado">Cargando tu información…</p>
+  } @else if (error()) {
+    <p class="alerta" role="alert">{{ error() }}</p>
+  } @else if (usuario(); as u) {
+    <section class="tarjeta">
+      <h1 class="tarjeta__titulo">Hola, {{ u.nombre }}</h1>
+      <p class="tarjeta__sub">Ya cruzaste el umbral. Esta es tu sesión.</p>
+
+      <dl class="datos">
+        <div class="dato">
+          <dt>Nombre completo</dt>
+          <dd>{{ u.nombre }}</dd>
+        </div>
+        <div class="dato">
+          <dt>Correo</dt>
+          <dd>{{ u.email }}</dd>
+        </div>
+        <div class="dato">
+          <dt>Roles</dt>
+          <dd class="roles">
+            @for (rol of u.roles; track rol) {
+              <span class="chip">{{ rol }}</span>
+            } @empty {
+              <span class="datos__vacio">Sin roles asignados</span>
+            }
+          </dd>
+        </div>
+        @if (expiracion) {
+          <div class="dato">
+            <dt>La sesión expira</dt>
+            <dd>{{ expiracion | date: 'medium' }}</dd>
+          </div>
+        }
+      </dl>
+
+      <div class="token">
+        <div class="token__cabecera">
+          <span class="token__etiqueta">Token JWT</span>
+          <div class="token__acciones">
+            <button type="button" class="btn-mini" (click)="alternarToken()">
+              {{ tokenVisible() ? 'Ocultar' : 'Mostrar' }}
+            </button>
+            <button type="button" class="btn-mini" (click)="copiarToken()">
+              Copiar token
+            </button>
+          </div>
+        </div>
+        <p class="token__nota">Trátalo como una contraseña: no lo compartas.</p>
+        <code class="token__valor" [class.token__valor--oculto]="!tokenVisible()">{{
+          tokenVisible() ? token : tokenEnmascarado
+        }}</code>
+      </div>
+    </section>
+  }
 </main>
