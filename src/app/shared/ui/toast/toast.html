@@ -1,0 +1,12 @@
+<div class="toasts" aria-live="polite" aria-atomic="true">
+  @for (t of toasts(); track t.id) {
+    <div
+      class="toast"
+      [class.toast--exito]="t.tipo === 'exito'"
+      [class.toast--error]="t.tipo === 'error'"
+    >
+      <span>{{ t.mensaje }}</span>
+      <button type="button" aria-label="Cerrar aviso" (click)="cerrar(t.id)">&times;</button>
+    </div>
+  }
+</div>

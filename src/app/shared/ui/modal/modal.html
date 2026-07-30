@@ -1,0 +1,18 @@
+<div class="overlay" (click)="onOverlayClick($event)" (keydown)="onKeydown($event)">
+  <div class="dialogo" role="dialog" aria-modal="true" [attr.aria-labelledby]="tituloId()">
+    <div class="dialogo__cabecera">
+      <h2 class="dialogo__titulo" [id]="tituloId()">{{ titulo() }}</h2>
+      <button
+        type="button"
+        class="dialogo__cerrar"
+        aria-label="Cerrar"
+        (click)="cerrar.emit()"
+      >
+        &times;
+      </button>
+    </div>
+    <div class="dialogo__cuerpo">
+      <ng-content />
+    </div>
+  </div>
+</div>

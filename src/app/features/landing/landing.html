@@ -6,8 +6,12 @@
       Cruza el umbral: crea tu cuenta o entra para continuar.
     </p>
     <div class="hero__acciones">
-      <button type="button" class="btn btn-primario">Crear cuenta</button>
-      <button type="button" class="btn btn-secundario">Entrar</button>
+      <button type="button" class="btn btn-primario" (click)="mostrarRegistro.set(true)">
+        Crear cuenta
+      </button>
+      <button type="button" class="btn btn-secundario" (click)="mostrarLogin.set(true)">
+        Entrar
+      </button>
     </div>
   </section>
 
@@ -18,3 +22,10 @@
     </div>
   </div>
 </main>
+
+@if (mostrarRegistro()) {
+  <app-register-modal (cerrar)="mostrarRegistro.set(false)" />
+}
+@if (mostrarLogin()) {
+  <app-login-modal (cerrar)="mostrarLogin.set(false)" />
+}
